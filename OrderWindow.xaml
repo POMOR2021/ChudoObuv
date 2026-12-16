@@ -1,0 +1,22 @@
+<Window x:Class="ChudoObuv.OrderWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Чудо Обувь — Состав заказа" Width="850" Height="500" Style="{StaticResource Page}">
+<DockPanel>
+    <StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Background="#D2F6E7">
+        <Button Content="Назад" Click="Back_ButtonClick"/>
+    </StackPanel>
+    <StackPanel x:Name="AdminPanel" DockPanel.Dock="Top" Orientation="Horizontal">
+        <DatePicker x:Name="DateBox" Margin="4"/>
+        <Button Content="Сохранить дату" Click="Save_ButtonClick"/>
+        <Button Content="Удалить позицию" Click="Remove_ButtonClick"/>
+    </StackPanel>
+    <TextBlock x:Name="TotalText" DockPanel.Dock="Bottom" Margin="8"/>
+        <DataGrid x:Name="Lines" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Товар" Binding="{Binding Name}"/>
+                <DataGridTextColumn Header="Размер" Binding="{Binding Size}"/>
+                <DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}"/>
+                <DataGridTextColumn Header="Цена" Binding="{Binding Price}"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding Sum}"/>
+            </DataGrid.Columns>
+        </DataGrid>
+</DockPanel>
+</Window>

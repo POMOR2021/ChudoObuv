@@ -1,0 +1,9 @@
+<Window x:Class="ChudoObuv.CartWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Чудо Обувь — Оформление заказа" Width="850" Height="500" Style="{StaticResource Page}">
+<DockPanel><StackPanel DockPanel.Dock="Top" Orientation="Horizontal" Background="#D2F6E7"><Button Content="Назад" Click="Back_ButtonClick"/><ComboBox x:Name="ClientBox" Width="300" Margin="4" DisplayMemberPath="Name"/></StackPanel>
+<StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal">
+<TextBlock x:Name="TotalText" Margin="8"/>
+<Button Content="Удалить позицию" Click="Remove_ButtonClick"/>
+<Button Content="Отказаться от заказа" Click="Cancel_ButtonClick"/>
+<Button Content="Подтвердить заказ" Click="Confirm_ButtonClick"/>
+</StackPanel><DataGrid x:Name="Lines" AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single"><DataGrid.Columns><DataGridTextColumn Header="Товар" Binding="{Binding Name}"/><DataGridTextColumn Header="Размер" Binding="{Binding Size}"/><DataGridTextColumn Header="Кол-во" Binding="{Binding Quantity}"/><DataGridTextColumn Header="Цена" Binding="{Binding Price}"/><DataGridTextColumn Header="Сумма" Binding="{Binding Sum}"/></DataGrid.Columns></DataGrid></DockPanel>
+</Window>
